@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Add Expense</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:linear-gradient(135deg,#00a398,#0ba6c8);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:450px;
+padding:35px;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+h1{
+text-align:center;
+color:white;
+margin-bottom:25px;
+}
+
+.input-box{
+margin-bottom:18px;
+}
+
+.input-box label{
+display:block;
+margin-bottom:8px;
+color:white;
+font-weight:bold;
+}
+
+.input-box input,
+.input-box select,
+textarea{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+textarea{
+height:90px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+background:white;
+color:#009488;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<form method="POST">
+
+<h1>Add Expense</h1>
+
+<div class="input-box">
+<label>Expense ID</label>
+<input type="number" name="exp_id" required>
+</div>
+
+<div class="input-box">
+<label>Amount Paid</label>
+<input type="number" step="0.01" name="amount" required>
+</div>
+
+<div class="input-box">
+<label>Receipt Number</label>
+<input type="text" name="receipt_no" required>
+</div>
+
+<div class="input-box">
+<label>Payment Mode</label>
+<select name="payment_mode">
+<option>Cash</option>
+<option>UPI</option>
+<option>Card</option>
+<option>Bank Transfer</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Paid Date</label>
+<input type="date" name="paid_date" required>
+</div>
+
+<div class="input-box">
+<label>Remark</label>
+<textarea name="remark"></textarea>
+</div>
+
+<button type="submit">
+Add Expense
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

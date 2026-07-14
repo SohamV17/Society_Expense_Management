@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#f3f8fb,#eef5f7);
+padding:25px;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 35px;
+background:rgba(255,255,255,.6);
+backdrop-filter:blur(15px);
+border-radius:22px;
+box-shadow:0 8px 25px rgba(0,0,0,.08);
+margin-bottom:35px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+font-size:28px;
+font-weight:700;
+color:#0f3149;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#17354f;
+font-weight:500;
+}
+
+.profile{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.user{
+width:45px;
+height:45px;
+border-radius:50%;
+background:linear-gradient(135deg,#00a398,#0ba6c8);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:20px;
+}
+
+.logout{
+padding:12px 20px;
+background:#f0f0f0;
+border-radius:10px;
+text-decoration:none;
+color:black;
+}
+
+.welcome{
+margin-bottom:35px;
+}
+
+.welcome h1{
+font-size:42px;
+color:#15304f;
+margin-bottom:8px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-bottom:40px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+.card h3{
+color:#666;
+margin-bottom:10px;
+}
+
+.card h1{
+font-size:34px;
+color:#0b7c84;
+}
+
+.actions{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-bottom:40px;
+}
+
+.action-link{
+text-decoration:none;
+color:inherit;
+display:block;
+}
+
+.action-link:hover{
+color:inherit;
+}
+
+.action{
+padding:35px;
+background:white;
+border-radius:20px;
+text-align:center;
+box-shadow:0 8px 25px rgba(0,0,0,.06);
+cursor:pointer;
+transition:.3s;
+}
+
+.action:hover{
+transform:translateY(-5px);
+}
+
+.action h2{
+margin-top:10px;
+color:#15304f;
+}
+
+.recent{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+.recent h2{
+margin-bottom:20px;
+}
+
+.activity{
+padding:18px;
+border-bottom:1px solid #eee;
+}
+
+@media(max-width:1000px){
+
+.cards{
+grid-template-columns:1fr 1fr;
+}
+
+.actions{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:700px){
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.navbar{
+flex-direction:column;
+gap:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+🏢 Society Dashboard
+</div>
+
+<div class="nav-links">
+<a href="/dashboard">Dashboard</a>
+<a href="/view_flats">Flats</a>
+<a href="">Maintenance</a>
+<a href="">Expenses</a>
+</div>
+
+<div class="profile">
+
+<div class="user">
+👤
+</div>
+
+<span>
+{{session['user']}}
+</span>
+
+<a href="/logout" class="logout">
+Logout
+</a>
+
+</div>
+
+</nav>
+
+<section class="welcome">
+
+<h1>
+Welcome Admin
+</h1>
+
+<p>
+Manage society operations efficiently
+</p>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+<h3>Total Collection</h3>
+<h1>₹{{collection}}</h1>
+</div>
+
+<div class="card">
+<h3>Expenses</h3>
+<h1>₹{{expenses}}</h1>
+</div>
+
+<div class="card">
+<h3>Balance</h3>
+<h1>₹{{balance}}</h1>
+</div>
+
+<div class="card">
+<h3>Pending Flats</h3>
+<h1>12</h1>
+</div>
+
+</section>
+
+<section class="actions">
+
+<a href="/add_flat" class="action-link">
+
+<div class="action">
+
+<h1>
+🏠
+</h1>
+
+<h2>
+Add Flat
+</h2>
+
+</div>
+
+</a>
+
+<a href="/Maintenance_record" class="action-link">
+
+<div class="action">
+
+<h1>
+💰
+</h1>
+
+<h2>
+Add Maintenance
+</h2>
+
+</div>
+
+</a>
+
+<a href="/add_expense" class="action-link">
+
+<div class="action">
+
+<h1>
+📄
+</h1>
+
+<h2>
+Add Expense
+</h2>
+
+</div>
+
+</a>
+
+</section>
+
+<section class="recent">
+
+<h2>
+Recent Activities
+</h2>
+
+<div class="activity">
+Flat A101 paid maintenance
+</div>
+
+<div class="activity">
+Electricity expense added
+</div>
+
+<div class="activity">
+New flat B203 registered
+</div>
+
+</section>
+
+</body>
+</html>

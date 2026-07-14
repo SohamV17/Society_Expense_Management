@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>View Flats</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#f3f8fb,#eef5f7);
+min-height:100vh;
+padding:30px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.header h1{
+font-size:42px;
+color:#15304f;
+}
+
+.back-btn{
+padding:12px 24px;
+text-decoration:none;
+color:white;
+font-weight:600;
+border-radius:12px;
+background:linear-gradient(
+135deg,
+#00a398,
+#0ba6c8
+);
+box-shadow:0 8px 20px rgba(0,163,152,.3);
+}
+
+.table-card{
+background:white;
+border-radius:25px;
+padding:30px;
+box-shadow:0 8px 25px rgba(0,0,0,.08);
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+thead{
+background:linear-gradient(
+135deg,
+#00a398,
+#0ba6c8
+);
+color:white;
+}
+
+th{
+padding:18px;
+font-size:16px;
+text-align:left;
+}
+
+td{
+padding:18px;
+border-bottom:1px solid #eee;
+}
+
+tr:hover{
+background:#f8fbfc;
+}
+
+tbody tr:last-child td{
+border-bottom:none;
+}
+
+.no-data{
+text-align:center;
+padding:40px;
+color:#777;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>🏠 Flats</h1>
+
+<a href="/dashboard" class="back-btn">
+Back to Dashboard
+</a>
+
+</div>
+
+<div class="table-card">
+
+{% if flats %}
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Flat ID</th>
+<th>Floor</th>
+<th>Type</th>
+<th>Wing</th>
+<th>Area (sq.ft)</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for flat in flats %}
+
+<tr>
+
+<td>{{flat[0]}}</td>
+<td>{{flat[1]}}</td>
+<td>{{flat[2]}}</td>
+<td>{{flat[3]}}</td>
+<td>{{flat[4]}}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% else %}
+
+<div class="no-data">
+
+No flats added yet.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#00a398,#0ba6c8);
+}
+
+.container{
+width:350px;
+padding:40px;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+text-align:center;
+animation:fadeIn 1s ease;
+}
+
+h1{
+color:white;
+margin-bottom:25px;
+font-size:32px;
+}
+
+.input-box{
+margin-bottom:20px;
+text-align:left;
+}
+
+.input-box label{
+color:white;
+display:block;
+margin-bottom:8px;
+font-size:15px;
+}
+
+.input-box input{
+width:100%;
+padding:14px;
+border:none;
+outline:none;
+border-radius:10px;
+font-size:16px;
+background:rgba(255,255,255,.85);
+transition:.3s;
+}
+
+.input-box input:focus{
+transform:scale(1.03);
+box-shadow:0 0 12px rgba(255,255,255,.9);
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:18px;
+background:white;
+color:#55a8a1;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 6px 15px rgba(0,0,0,.15);
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 20px rgba(255,255,255,.35);
+background:#f7f7f7;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(-30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<form method="POST">
+
+<h1>Login</h1>
+
+<div class="input-box">
+
+<label>Username</label>
+
+<input
+type="text"
+name="username"
+placeholder="Enter username"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+placeholder="Enter password"
+required>
+
+</div>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

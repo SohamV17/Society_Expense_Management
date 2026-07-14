@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Add Flat</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:linear-gradient(135deg,#00a398,#0ba6c8);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:450px;
+padding:35px;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+h1{
+text-align:center;
+color:white;
+margin-bottom:25px;
+}
+
+.input-box{
+margin-bottom:18px;
+}
+
+.input-box label{
+display:block;
+margin-bottom:8px;
+color:white;
+font-weight:bold;
+}
+
+.input-box input,
+.input-box select{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+background:white;
+color:#009488;
+transition:.3s;
+}
+
+button:hover{
+opacity:.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<form method="POST" action="/add_flat">
+
+<h1>Add Flat</h1>
+
+<div class="input-box">
+<label>Flat ID</label>
+<input
+type="text"
+name="fid"
+placeholder="A101"
+required>
+</div>
+
+<div class="input-box">
+<label>Floor Number</label>
+<input
+type="number"
+name="floor"
+placeholder="2"
+required>
+</div>
+
+<div class="input-box">
+<label>Flat Type</label>
+<select
+name="flat_type"
+required>
+
+<option value="">
+Select Flat Type
+</option>
+
+<option value="1BHK">
+1 BHK
+</option>
+
+<option value="2BHK">
+2 BHK
+</option>
+
+<option value="3BHK">
+3 BHK
+</option>
+
+</select>
+</div>
+
+<div class="input-box">
+<label>Wing</label>
+<input
+type="text"
+name="wing"
+placeholder="A"
+required>
+</div>
+
+<div class="input-box">
+<label>Carpet Area (sq.ft)</label>
+<input
+type="number"
+step="0.001"
+name="area"
+placeholder="700"
+required>
+</div>
+
+<button type="submit">
+Add Flat
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

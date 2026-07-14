@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Society Expense Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#f5f8fb,#eef4f7);
+overflow-x:hidden;
+}
+
+.header{
+padding:35px 20px 15px;
+text-align:center;
+}
+
+.header h1{
+font-size:52px;
+font-weight:700;
+color:#0d2238;
+}
+
+.navbar-wrapper{
+padding:20px;
+}
+
+.navbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px 35px;
+border-radius:24px;
+background:rgba(255,255,255,.55);
+backdrop-filter:blur(18px);
+box-shadow:0 8px 40px rgba(0,0,0,.08);
+}
+
+.logo{
+width:60px;
+height:60px;
+border-radius:18px;
+background:linear-gradient(135deg,#0b7c84,#00b2a9);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+color:white;
+font-weight:bold;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.login-btn{
+padding:14px 32px;
+border-radius:14px;
+background:linear-gradient(135deg,#00a398,#0ba6c8);
+color:white;
+font-size:18px;
+font-weight:600;
+text-decoration:none;
+box-shadow:0 8px 20px rgba(0,163,152,.35);
+transition:.3s;
+}
+
+.login-btn:hover{
+transform:translateY(-3px);
+}
+
+.user-profile{
+display:flex;
+align-items:center;
+gap:12px;
+padding:10px 18px;
+border-radius:16px;
+background:white;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+font-weight:600;
+}
+
+.user-icon{
+width:42px;
+height:42px;
+border-radius:50%;
+background:linear-gradient(135deg,#00a398,#0ba6c8);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:20px;
+}
+
+.logout-btn{
+padding:10px 18px;
+border-radius:10px;
+background:#eee;
+text-decoration:none;
+color:black;
+}
+
+.carousel-container{
+padding:10px 20px 40px;
+}
+
+.carousel{
+position:relative;
+overflow:hidden;
+border-radius:28px;
+}
+
+.slides{
+display:flex;
+transition:.7s;
+}
+
+.slide{
+min-width:100%;
+height:650px;
+}
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.prev,.next{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+width:60px;
+height:60px;
+border:none;
+border-radius:50%;
+background:rgba(255,255,255,.2);
+color:white;
+font-size:26px;
+cursor:pointer;
+}
+
+.prev{
+left:25px;
+}
+
+.next{
+right:25px;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+padding:40px;
+}
+
+.feature{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+@media(max-width:900px){
+
+.navbar{
+flex-direction:column;
+gap:20px;
+}
+
+.features{
+grid-template-columns:1fr;
+}
+
+.slide{
+height:420px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+<h1>Society Expense Management</h1>
+</header>
+
+<div class="navbar-wrapper">
+
+<nav class="navbar">
+
+<div class="logo">
+🏢
+</div>
+
+<div class="nav-links">
+
+{% if session.get('user') %}
+
+<div class="user-profile">
+
+<div class="user-icon">
+👤
+</div>
+
+<span>
+{{ session['user'] }}
+</span>
+
+<a href="/logout" class="logout-btn">
+Logout
+</a>
+
+</div>
+
+{% else %}
+
+<a href="/login" class="login-btn">
+Login
+</a>
+
+{% endif %}
+
+</div>
+
+</nav>
+
+</div>
+
+<section class="carousel-container">
+
+<div class="carousel">
+
+<div class="slides" id="slides">
+
+<div class="slide">
+<img src="{{ url_for('static', filename='images/building2.jpg') }}">
+</div>
+
+<div class="slide">
+<img src="{{ url_for('static', filename='images/building3.jpg') }}">
+</div>
+
+<div class="slide">
+<img src="{{ url_for('static', filename='images/building.jpg') }}">
+</div>
+
+</div>
+
+<button class="prev">❮</button>
+
+<button class="next">❯</button>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<div class="feature">
+<h3>Real-time Analytics</h3>
+<p>Track expenses and maintenance collections live.</p>
+</div>
+
+<div class="feature">
+<h3>Transparent Accounting</h3>
+<p>Clear and audit-ready expense records.</p>
+</div>
+
+<div class="feature">
+<h3>Resident Friendly</h3>
+<p>Easy access from anywhere anytime.</p>
+</div>
+
+<div class="feature">
+<h3>Secure Platform</h3>
+<p>Your data remains safe and protected.</p>
+</div>
+
+</section>
+
+<script>
+
+const slides=document.getElementById("slides");
+
+const total=document.querySelectorAll(".slide").length;
+
+let index=0;
+
+function showSlide(){
+slides.style.transform=`translateX(-${index*100}%)`;
+}
+
+document.querySelector(".next").onclick=()=>{
+index=(index+1)%total;
+showSlide();
+}
+
+document.querySelector(".prev").onclick=()=>{
+index=(index-1+total)%total;
+showSlide();
+}
+
+setInterval(()=>{
+index=(index+1)%total;
+showSlide();
+},4000);
+
+</script>
+
+</body>
+
+</html>
