@@ -205,8 +205,8 @@ gap:20px;
 <div class="nav-links">
 <a href="/dashboard">Dashboard</a>
 <a href="/view_flats">Flats</a>
-<a href="">Maintenance</a>
-<a href="">Expenses</a>
+<a href="/view_maintenance">Maintenance</a>
+<a href="/view_expenses">Expenses</a>
 </div>
 
 <div class="profile">
@@ -314,7 +314,6 @@ Add Expense
 </a>
 
 </section>
-
 <section class="recent">
 
 <h2>
@@ -322,15 +321,13 @@ Recent Activities
 </h2>
 
 <div class="activity">
-Flat A101 paid maintenance
-</div>
 
-<div class="activity">
-Electricity expense added
-</div>
+{% for activity in activities %}
 
-<div class="activity">
-New flat B203 registered
+<p>{{activity[0]}}</p>
+
+{% endfor %}
+
 </div>
 
 </section>

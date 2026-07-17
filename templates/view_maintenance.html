@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Maintenance</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#eef6fb,#dff5f3);
+min-height:100vh;
+padding:40px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:38px;
+color:#15304f;
+}
+
+.back-btn{
+text-decoration:none;
+background:#00a398;
+color:white;
+padding:12px 24px;
+border-radius:10px;
+font-weight:600;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#00a398;
+color:white;
+padding:15px;
+font-weight:600;
+}
+
+td{
+padding:14px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+tr:nth-child(even){
+background:#f8fbfc;
+}
+
+tr:hover{
+background:#edf8f8;
+}
+
+.empty{
+text-align:center;
+font-size:18px;
+padding:30px;
+color:gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>Maintenance Records</h1>
+
+<a href="/dashboard" class="back-btn">
+Back to Dashboard
+</a>
+
+</div>
+
+<div class="card">
+
+{% if maintenance %}
+
+<table>
+
+<tr>
+
+<th>Receipt No</th>
+<th>Flat ID</th>
+<th>Payment Mode</th>
+<th>Paid Date</th>
+<th>Amount Paid</th>
+
+</tr>
+
+{% for row in maintenance %}
+
+<tr>
+
+<td>{{row[0]}}</td>
+<td>{{row[1]}}</td>
+<td>{{row[2]}}</td>
+<td>{{row[3]}}</td>
+<td>₹ {{row[4]}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<div class="empty">
+
+No Maintenance Records Found
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>

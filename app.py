@@ -157,12 +157,39 @@ def dashboard():
 
     pending=cursor.fetchone()[0]
 
+    cursor.execute(
+    """
+    SELECT activity
+    FROM
+    (
+        SELECT
+        PAID_DATE AS activity_date,
+        CONCAT('Flat ',FID,' paid maintenance of ₹',AMOUNT_PAID) AS activity
+        FROM MAINTENANCE_PAID
+
+        UNION ALL
+
+        SELECT
+        PAID_DATE,
+        CONCAT('Expense Added : ',REMARK,' (₹',PAID_AMOUNT,')')
+        FROM EXPENSES
+    ) A
+
+    ORDER BY activity_date DESC
+
+    LIMIT 5
+    """
+    )
+
+    activities=cursor.fetchall()
+
     return render_template(
     "dashboard.html",
     collection=collection,
     expenses=expenses,
     balance=balance,
-    pending=pending
+    pending=pending,
+    activities=activities
     )
 
 @app.route("/add_flat",methods=["GET","POST"])
@@ -302,7 +329,7 @@ def maintenance():
 
             conn.commit()
 
-            return redirect("/view_maintenance")
+            return redirect("/dashboard")
 
         except Exception as e:
 
@@ -441,6 +468,8 @@ def view_expenses():
     "view_expenses.html",
     expenses=expenses
     )
+
+
 
 
 if __name__=="__main__":
