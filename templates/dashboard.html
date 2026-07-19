@@ -115,7 +115,7 @@ color:#0b7c84;
 
 .actions{
 display:grid;
-grid-template-columns:repeat(3,1fr);
+grid-template-columns:repeat(4,1fr);
 gap:25px;
 margin-bottom:40px;
 }
@@ -131,21 +131,30 @@ color:inherit;
 }
 
 .action{
-padding:35px;
+height:170px;
 background:white;
 border-radius:20px;
-text-align:center;
 box-shadow:0 8px 25px rgba(0,0,0,.06);
 cursor:pointer;
 transition:.3s;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
 }
 
 .action:hover{
 transform:translateY(-5px);
 }
 
+.action h1{
+font-size:50px;
+margin-bottom:15px;
+}
+
 .action h2{
-margin-top:10px;
+font-size:22px;
 color:#15304f;
 }
 
@@ -172,7 +181,7 @@ grid-template-columns:1fr 1fr;
 }
 
 .actions{
-grid-template-columns:1fr;
+grid-template-columns:1fr 1fr;
 }
 
 }
@@ -180,6 +189,10 @@ grid-template-columns:1fr;
 @media(max-width:700px){
 
 .cards{
+grid-template-columns:1fr;
+}
+
+.actions{
 grid-template-columns:1fr;
 }
 
@@ -265,70 +278,49 @@ Manage society operations efficiently
 
 <section class="actions">
 
-<a href="/add_flat" class="action-link">
-
+<a href="/owner_details" class="action-link">
 <div class="action">
-
-<h1>
-🏠
-</h1>
-
-<h2>
-Add Flat
-</h2>
-
+<h1>🧑‍💼</h1>
+<h2>Add Owner</h2>
 </div>
+</a>
 
+<a href="/add_flat" class="action-link">
+<div class="action">
+<h1>🏠</h1>
+<h2>Add Flat</h2>
+</div>
 </a>
 
 <a href="/Maintenance_record" class="action-link">
-
 <div class="action">
-
-<h1>
-💰
-</h1>
-
-<h2>
-Add Maintenance
-</h2>
-
+<h1>💰</h1>
+<h2>Add Maintenance</h2>
 </div>
-
 </a>
 
 <a href="/add_expense" class="action-link">
-
 <div class="action">
-
-<h1>
-📄
-</h1>
-
-<h2>
-Add Expense
-</h2>
-
+<h1>📄</h1>
+<h2>Add Expense</h2>
 </div>
-
 </a>
 
 </section>
+
 <section class="recent">
 
 <h2>
 Recent Activities
 </h2>
 
-<div class="activity">
-
 {% for activity in activities %}
 
+<div class="activity">
 <p>{{activity[0]}}</p>
+</div>
 
 {% endfor %}
-
-</div>
 
 </section>
 

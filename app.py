@@ -470,7 +470,115 @@ def view_expenses():
     )
 
 
+@app.route("/owner_details", methods=["GET", "POST"])
+def owner():
 
+    conn = psycopg2.connect(
+        host="localhost",
+        database="SMGRP",
+        user="postgres",
+        password="soham",
+        port="5433"
+    )
+
+    cursor = conn.cursor()
+
+    if request.method == "POST":
+
+        fn = request.form["fn"]
+        mn = request.form["mn"]
+        ln = request.form["ln"]
+        dob = request.form["DOB"]
+        gender = request.form["gender"]
+        occupation = request.form["occupation"]
+        mobile = request.form["Mno"]
+        email = request.form["Email"]
+        aadhar = request.form["An"]
+
+        fid = request.form["fid"]
+        ownership_start = request.form["ownership_date"]
+
+        cursor.execute("""
+         UPDATE FLAT_OWNER
+                       SET OWNERSHIP_END_DATE=DATE(%s)-1
+                WHERE FID=%s 
+                      and  OWNERSHIP_END_DATE is null
+                      and OWNERSHIP_START_DATE <> %s """,
+            (ownership_start,
+            fid,
+            ownership_start))
+
+        cursor.execute("""
+        INSERT INTO OWNER
+        (
+            FNAME,
+            MNAME,
+            LNAME,
+            DOB,
+            GENDER,
+            OCCUPATION,
+            MOBILE_NO,
+            EMAIL_ID,
+            AADHAR_NO
+        )
+        VALUES
+        (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        RETURNING OID
+        """,
+        (
+            fn,
+            mn,
+            ln,
+            dob,
+            gender,
+            occupation,
+            mobile,
+            email,
+            aadhar
+        ))
+
+        oid = cursor.fetchone()[0]
+
+        cursor.execute("""
+        INSERT INTO FLAT_OWNER
+        (
+            FID,
+            OID,
+            OWNERSHIP_START_DATE,
+            OWNERSHIP_END_DATE
+        )
+        VALUES
+        (%s,%s,%s,%s)
+        """,
+        (
+            fid,
+            oid,
+            ownership_start,
+            None
+        ))
+
+        conn.commit()
+
+        cursor.close()
+        conn.close()
+
+        return redirect("/dashboard")
+
+    cursor.execute("""
+    SELECT FID
+    FROM FLAT
+    ORDER BY FID
+    """)
+
+    flats = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return render_template(
+        "owner_details.html",
+        flats=flats
+    )
 
 if __name__=="__main__":
 

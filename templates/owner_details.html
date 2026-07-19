@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Owner Details</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#00a398,#0ba6c8);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.container{
+width:750px;
+padding:35px;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+h1{
+text-align:center;
+color:white;
+margin-bottom:30px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.input-box label{
+display:block;
+margin-bottom:8px;
+color:white;
+font-weight:bold;
+}
+
+.input-box input,
+.input-box select{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+outline:none;
+font-size:15px;
+}
+
+.button-group{
+margin-top:30px;
+display:flex;
+gap:15px;
+}
+
+button{
+flex:1;
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+background:white;
+color:#009488;
+transition:.3s;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.back-btn{
+flex:1;
+text-decoration:none;
+text-align:center;
+padding:14px;
+border-radius:10px;
+background:white;
+color:#009488;
+font-weight:bold;
+}
+
+.back-btn:hover{
+opacity:.9;
+}
+
+@media(max-width:700px){
+
+.container{
+width:100%;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.button-group{
+flex-direction:column;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<form method="POST" action="/owner_details">
+
+<h1>Owner Details</h1>
+
+<div class="form-grid">
+
+<div class="input-box">
+<label>First Name</label>
+<input type="text" name="fn" placeholder="Enter First Name" required>
+</div>
+
+<div class="input-box">
+<label>Middle Name</label>
+<input type="text" name="mn" placeholder="Enter Middle Name">
+</div>
+
+<div class="input-box">
+<label>Last Name</label>
+<input type="text" name="ln" placeholder="Enter Last Name" required>
+</div>
+
+<div class="input-box">
+<label>Date of Birth</label>
+<input type="date" name="DOB" required>
+</div>
+
+<div class="input-box">
+<label>Gender</label>
+<select name="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Occupation</label>
+<input type="text" name="occupation" placeholder="Enter Occupation">
+</div>
+
+<div class="input-box">
+<label>Flat ID</label>
+<select name="fid" required>
+<option value="">Select Flat</option>
+{% for flat in flats %}
+<option value="{{flat[0]}}">
+{{flat[0]}}
+</option>
+{% endfor %}
+</select>
+</div>
+
+
+<div class="input-box">
+<label>Ownership Date</label>
+<input type="date" name="ownership_date" required>
+</div>
+
+<div class="input-box">
+<label>Aadhar Number</label>
+<input type="text" name="An" placeholder="Enter Aadhar Number" required>
+</div>
+
+<div class="input-box">
+<label>Mobile Number</label>
+<input type="text" name="Mno" placeholder="Enter Mobile Number" required>
+</div>
+
+<div class="input-box" style="grid-column:1/3;">
+<label>Email ID</label>
+<input type="email" name="Email" placeholder="Enter Email Address" required>
+</div>
+
+</div>
+
+<div class="button-group">
+
+<a href="/dashboard" class="back-btn">
+Back
+</a>
+
+<button type="submit">
+Submit Owner Details
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>
